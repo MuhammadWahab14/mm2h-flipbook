@@ -1,0 +1,71 @@
+{
+  "note": "Regions where the original company logo/name sits, in page pixels (pages are 1906 x 2695). plate = white rounded card; ribbon = white card with gold border; flat = solid fill (fill colour, or sampled from above the region), then the A to Z logo. Edit and run: npm run brand",
+  "regions": [
+    {
+      "page": 1,
+      "x": 640,
+      "y": 690,
+      "w": 670,
+      "h": 305,
+      "style": "plate",
+      "pad": 26
+    },
+    {
+      "page": 1,
+      "x": 630,
+      "y": 2385,
+      "w": 720,
+      "h": 122,
+      "style": "flat",
+      "fill": "#ffffff",
+      "pad": 4
+    },
+    {
+      "page": 2,
+      "x": 296,
+      "y": 95,
+      "w": 1318,
+      "h": 460,
+      "style": "ribbon",
+      "pad": 40
+    },
+    {
+      "page": 6,
+      "x": 1330,
+      "y": 30,
+      "w": 360,
+      "h": 170,
+      "style": "plate",
+      "pad": 14
+    },
+    {
+      "page": 16,
+      "x": 1352,
+      "y": 0,
+      "w": 353,
+      "h": 202,
+      "style": "flat",
+      "fill": "#ffffff",
+      "pad": 18
+    },
+    {
+      "page": 17,
+      "x": 1210,
+      "y": 40,
+      "w": 480,
+      "h": 170,
+      "style": "plate",
+      "pad": 14
+    },
+    {
+      "page": 18,
+      "x": 1388,
+      "y": 0,
+      "w": 317,
+      "h": 168,
+      "style": "flat",
+      "fill": "#ffffff",
+      "pad": 14
+    }
+  ]
+}

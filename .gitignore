@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# original PDF and unbranded page images stay local
+source/

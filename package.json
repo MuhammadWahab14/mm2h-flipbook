@@ -1,0 +1,17 @@
+{
+  "name": "mm2h-flipbook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Standalone HTML flipbook: Malaysia My Second Home (MM2H) Programme 2026",
+  "scripts": {
+    "pages": "node tools/render-pages.js",
+    "serve": "node tools/serve.js",
+    "brand": "node tools/brand-pages.js"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "page-flip": "^2.0.7",
+    "pdfjs-dist": "^4.10.38",
+    "sharp": "^0.35.6"
+  }
+}
