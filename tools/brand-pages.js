@@ -31,12 +31,25 @@ async function sampleColor(img, r) {
 async function blendFill(img, r) {
   const m = 10, { x, y, w, h } = r;
   const px = async (left, top, width, height) => sharp(await img.clone().removeAlpha().extract({ left, top, width, height }).raw().toBuffer(), { raw: { width, height, channels: 3 } }).raw().toBuffer();
-  const [tb, bb, lb, rb] = await Promise.all([px(x, y - m, w, m), px(x, y + h, w, m), px(x - m, y, m, h), px(x + w, y, m, h)]);
   const edge = (buf, len, band, alongX) => Array.from({ length: len }, (_, i) => [0, 1, 2].map((c) => {
     let s = 0;
     for (let k = 0; k < band; k++) s += buf[((alongX ? k * len + i : i * band + k)) * 3 + c];
     return s / band;
   }));
+  if (r.from === 'left') {
+    // block sits against the page edge (e.g. a white tab at the top): continue the panel from the strip on its left,
+    // matched to the strip below it
+    const gap = 5;                                  // skip the soft fringe right next to the old block
+    const [lb, bb] = await Promise.all([px(x - m - gap, y, m, h), px(x, y + h + gap, w, m)]);
+    const L = edge(lb, h, m, false), B = edge(bb, w, m, true);
+    const out = Buffer.alloc(w * h * 3);
+    for (let j = 0; j < h; j++) {
+      const v = (j / (h - 1)) ** 2;
+      for (let i = 0; i < w; i++) for (let c = 0; c < 3; c++) out[(j * w + i) * 3 + c] = Math.max(0, Math.min(255, Math.round(L[j][c] + v * (B[i][c] - B[0][c]))));
+    }
+    return sharp(out, { raw: { width: w, height: h, channels: 3 } }).png().toBuffer();
+  }
+  const [tb, bb, lb, rb] = await Promise.all([px(x, y - m, w, m), px(x, y + h, w, m), px(x - m, y, m, h), px(x + w, y, m, h)]);
   const T = edge(tb, w, m, true), B = edge(bb, w, m, true), L = edge(lb, h, m, false), R = edge(rb, h, m, false);
   const out = Buffer.alloc(w * h * 3);
   for (let j = 0; j < h; j++) {

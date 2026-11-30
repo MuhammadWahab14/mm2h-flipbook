@@ -6,7 +6,7 @@
   const OUTLINE = [['Gold', 10], ['Silver', 11], ['Document required', 15]]; // from the original table of contents
   const ZOOMS = [1, 1.25, 1.5, 2, 2.5, 3];
   const pad = (n) => String(n).padStart(2, '0');
-  const VERSION = '2';                                // bump when the page images change, so browsers fetch the new ones
+  const VERSION = '3';                                // bump when the page images change, so browsers fetch the new ones
   const full = (i) => `assets/pages/page-${pad(i + 1)}.webp?v=${VERSION}`;
   const thumb = (i) => `assets/thumbs/page-${pad(i + 1)}.webp?v=${VERSION}`;
   const $ = (id) => document.getElementById(id);
