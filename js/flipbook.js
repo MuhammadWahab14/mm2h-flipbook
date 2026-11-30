@@ -2,7 +2,8 @@
 (function () {
   'use strict';
 
-  const TOTAL = 18;                                   // pages in the original document
+  if (/[?&]embed=1\b/.test(location.search)) document.documentElement.classList.add('embed'); // inside another page: no header
+  const TOTAL = 18;                                  // pages in the original document
   const OUTLINE = [['Gold', 10], ['Silver', 11], ['Document required', 15]]; // from the original table of contents
   const ZOOMS = [1, 1.25, 1.5, 2, 2.5, 3];
   const pad = (n) => String(n).padStart(2, '0');

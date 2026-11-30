@@ -97,5 +97,7 @@ button { cursor: pointer; }
 @keyframes rise { from { transform: translateY(30px); opacity: 0; } }
 @media (max-width: 380px) { .top__title p { display: none; } #btnSound { display: none; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; } }
-:fullscreen .top { display: none; }
+:fullscreen .top, .embed .top { display: none; }
+.embed { --top-h: 0px; }
+.embed .viewer { background: transparent; }
 :fullscreen { --top-h: 0px; }
