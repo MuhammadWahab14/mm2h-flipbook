@@ -1,17 +1,11 @@
 {
-  "name": "mm2h-flipbook",
+  "name": "a2z-mm2h-flipbook",
   "version": "1.0.0",
   "private": true,
-  "description": "Standalone HTML flipbook: Malaysia My Second Home (MM2H) Programme 2026",
+  "description": "A to Z Consultants: MM2H Programme 2026 digital flipbook (standalone HTML, no framework)",
   "scripts": {
-    "pages": "node tools/render-pages.js",
-    "serve": "node tools/serve.js",
-    "brand": "node tools/brand-pages.js"
-  },
-  "devDependencies": {
-    "@napi-rs/canvas": "^1.2.1",
-    "page-flip": "^2.0.7",
-    "pdfjs-dist": "^4.10.38",
-    "sharp": "^0.35.6"
+    "assemble": "node tools/assemble.js",
+    "build": "node tools/build.js",
+    "serve": "node tools/serve.js"
   }
 }
