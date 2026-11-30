@@ -25,6 +25,13 @@
     img.draggable = false;
     img.src = i === 0 ? full(0) : thumb(i);
     img.dataset.full = full(i);
+    // hosts sometimes refuse a request when many images load at once: try again a few times
+    img.addEventListener('error', () => {
+      const n = Number(img.dataset.retry || 0);
+      if (n >= 4) return;
+      img.dataset.retry = n + 1;
+      setTimeout(() => { img.src = `${img.src.split('?')[0]}?r=${n + 1}`; }, 700 * (n + 1));
+    });
     page.appendChild(img);
     el.book.appendChild(page);
     pages.push(page);
