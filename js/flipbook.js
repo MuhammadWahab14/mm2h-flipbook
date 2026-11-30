@@ -6,8 +6,9 @@
   const OUTLINE = [['Gold', 10], ['Silver', 11], ['Document required', 15]]; // from the original table of contents
   const ZOOMS = [1, 1.25, 1.5, 2, 2.5, 3];
   const pad = (n) => String(n).padStart(2, '0');
-  const full = (i) => `assets/pages/page-${pad(i + 1)}.webp`;
-  const thumb = (i) => `assets/thumbs/page-${pad(i + 1)}.webp`;
+  const VERSION = '2';                                // bump when the page images change, so browsers fetch the new ones
+  const full = (i) => `assets/pages/page-${pad(i + 1)}.webp?v=${VERSION}`;
+  const thumb = (i) => `assets/thumbs/page-${pad(i + 1)}.webp?v=${VERSION}`;
   const $ = (id) => document.getElementById(id);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -30,7 +31,7 @@
       const n = Number(img.dataset.retry || 0);
       if (n >= 4) return;
       img.dataset.retry = n + 1;
-      setTimeout(() => { img.src = `${img.src.split('?')[0]}?r=${n + 1}`; }, 700 * (n + 1));
+      setTimeout(() => { img.src = `${img.src.split('&r=')[0]}&r=${n + 1}`; }, 700 * (n + 1));
     });
     page.appendChild(img);
     el.book.appendChild(page);
