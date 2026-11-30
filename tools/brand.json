@@ -1,14 +1,16 @@
 {
-  "note": "Regions where the original company logo/name sits, in page pixels (pages are 1906 x 2695). plate = white rounded card; ribbon = white card with gold border; flat = solid fill (fill colour, or sampled from above the region), then the A to Z logo. Edit and run: npm run brand",
+  "note": "Regions where the original company logo/name sits, in page pixels (pages are 1906 x 2695). bare = old logo area rebuilt from the surrounding page, logo placed directly on it (no card); flat = solid fill; plate / ribbon = logo on a white card (still supported). Edit and run: npm run brand",
   "regions": [
     {
       "page": 1,
-      "x": 640,
-      "y": 690,
-      "w": 670,
-      "h": 305,
-      "style": "plate",
-      "pad": 26
+      "x": 610,
+      "y": 660,
+      "w": 730,
+      "h": 365,
+      "style": "bare",
+      "pad": 56,
+      "blur": 22,
+      "feather": 30
     },
     {
       "page": 1,
@@ -23,11 +25,11 @@
     {
       "page": 2,
       "x": 296,
-      "y": 95,
+      "y": 85,
       "w": 1318,
-      "h": 460,
-      "style": "ribbon",
-      "pad": 40
+      "h": 520,
+      "style": "bare",
+      "pad": 60
     },
     {
       "page": 6,
@@ -35,7 +37,7 @@
       "y": 30,
       "w": 360,
       "h": 170,
-      "style": "plate",
+      "style": "bare",
       "pad": 14
     },
     {
@@ -54,7 +56,7 @@
       "y": 40,
       "w": 480,
       "h": 170,
-      "style": "plate",
+      "style": "bare",
       "pad": 14
     },
     {

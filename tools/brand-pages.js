@@ -24,10 +24,46 @@ async function sampleColor(img, r) {
   return { r: Math.round(channels[0].mean), g: Math.round(channels[1].mean), b: Math.round(channels[2].mean) };
 }
 
+/**
+ * 'bare' style: no card behind the logo. The old logo area is rebuilt from the page around it
+ * (a smooth blend of the four edges just outside the region), then the A to Z logo is placed on top.
+ */
+async function blendFill(img, r) {
+  const m = 10, { x, y, w, h } = r;
+  const px = async (left, top, width, height) => sharp(await img.clone().removeAlpha().extract({ left, top, width, height }).raw().toBuffer(), { raw: { width, height, channels: 3 } }).raw().toBuffer();
+  const [tb, bb, lb, rb] = await Promise.all([px(x, y - m, w, m), px(x, y + h, w, m), px(x - m, y, m, h), px(x + w, y, m, h)]);
+  const edge = (buf, len, band, alongX) => Array.from({ length: len }, (_, i) => [0, 1, 2].map((c) => {
+    let s = 0;
+    for (let k = 0; k < band; k++) s += buf[((alongX ? k * len + i : i * band + k)) * 3 + c];
+    return s / band;
+  }));
+  const T = edge(tb, w, m, true), B = edge(bb, w, m, true), L = edge(lb, h, m, false), R = edge(rb, h, m, false);
+  const out = Buffer.alloc(w * h * 3);
+  for (let j = 0; j < h; j++) {
+    const v = j / (h - 1);
+    for (let i = 0; i < w; i++) {
+      const u = i / (w - 1);
+      for (let c = 0; c < 3; c++) {
+        const val = (1 - v) * T[i][c] + v * B[i][c] + (1 - u) * L[j][c] + u * R[j][c]
+          - ((1 - u) * (1 - v) * T[0][c] + u * (1 - v) * T[w - 1][c] + (1 - u) * v * B[0][c] + u * v * B[w - 1][c]);
+        out[(j * w + i) * 3 + c] = Math.max(0, Math.min(255, Math.round(val)));
+      }
+    }
+  }
+  if (!r.blur) return sharp(out, { raw: { width: w, height: h, channels: 3 } }).png().toBuffer();
+  // photo backgrounds: soften the rebuilt area and fade its edges into the surrounding picture
+  const f = r.feather || 24;
+  const soft = await sharp(out, { raw: { width: w, height: h, channels: 3 } }).blur(r.blur).raw().toBuffer();
+  const mask = await sharp(rect(w, h, `<rect x="${f}" y="${f}" width="${w - 2 * f}" height="${h - 2 * f}" fill="#fff"/>`)).blur(f / 2).ensureAlpha().extractChannel(3).raw().toBuffer();
+  return sharp(soft, { raw: { width: w, height: h, channels: 3 } }).joinChannel(mask, { raw: { width: w, height: h, channels: 1 } }).png().toBuffer();
+}
+
 async function layers(img, r) {
   const pad = r.pad ?? 12;
   const out = [];
-  if (r.style === 'plate') {
+  if (r.style === 'bare') {
+    out.push({ input: await blendFill(img, r), left: r.x, top: r.y });
+  } else if (r.style === 'plate') {
     out.push({ input: rect(r.w, r.h, `<rect x="2" y="2" width="${r.w - 4}" height="${r.h - 4}" rx="26" fill="#fff"/>`), left: r.x, top: r.y });
   } else if (r.style === 'ribbon') {
     out.push({ input: rect(r.w, r.h, `<rect x="3" y="3" width="${r.w - 6}" height="${r.h - 6}" rx="28" fill="#fff" stroke="${GOLD}" stroke-width="6"/><rect x="16" y="16" width="${r.w - 32}" height="${r.h - 32}" rx="20" fill="none" stroke="${GOLD}" stroke-width="2"/>`), left: r.x, top: r.y });
