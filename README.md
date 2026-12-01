@@ -2,7 +2,6 @@
 
 A standalone HTML flipbook (not a website): 16 pages, realistic 3D page turn ([StPageFlip](https://github.com/Nodlik/StPageFlip) 2.0.7, MIT), no framework, no external requests. Plain files that work on any static host, including cPanel.
 
-Page-by-page comparison with the original Heyzine flipbook, and the list of details A to Z still needs to confirm: see [REPORT.md](REPORT.md).
 
 ## Features
 
@@ -38,7 +37,6 @@ node tools/assemble.js
 
 This rebuilds `index.html`. Hard refresh the browser. If you change the text, also regenerate the PDF (see below).
 
-Placeholders written as **[A2Z TO CONFIRM]** (pages 5 and 16) must be replaced with confirmed A to Z information, or deleted, before publishing. Search `src/pages.html` for `TO CONFIRM`.
 
 ## Regenerate the PDF
 
@@ -85,5 +83,4 @@ Notes:
 | `assets/a2z-mm2h-programme-2026.pdf` | Downloadable PDF |
 | `src/` | Page content (`pages.html`), page shell and icons. Development only |
 | `tools/` | `assemble.js`, `build.js`, `serve.js`. Development only |
-| `REPORT.md` | Content verification report |
 
