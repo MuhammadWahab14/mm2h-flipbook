@@ -84,3 +84,6 @@ Notes:
 | `src/` | Page content (`pages.html`), page shell and icons. Development only |
 | `tools/` | `assemble.js`, `build.js`, `serve.js`. Development only |
 
+## Other version kept for reference
+
+`source/rebrand-v2/` holds a second version that uses the original flipbook's own page images (original gold look, only the company parts replaced). It is not used by `index.html`. See the `README.md` and `REPORT.md` inside that folder.
